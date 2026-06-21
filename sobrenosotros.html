@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Magarin & Asociados</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#fff;
+    color:#111;
+}
+
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:22px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid #eee;
+    z-index:1000;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:800;
+}
+
+.logo span{
+    color:#c9a227;
+}
+
+nav a{
+    text-decoration:none;
+    color:#111;
+    margin-left:25px;
+    font-size:14px;
+    font-weight:500;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#c9a227;
+}
+
+.banner{
+    height:70vh;
+    background:
+    linear-gradient(
+        rgba(0,0,0,.65),
+        rgba(0,0,0,.55)
+    ),
+    url('https://images.unsplash.com/photo-1528740561666-dc2479dc08ab?q=80&w=1920');
+
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    padding:20px;
+}
+
+.banner-content{
+    max-width:900px;
+}
+
+.banner-content span{
+    color:#c9a227;
+    letter-spacing:5px;
+    font-size:14px;
+    text-transform:uppercase;
+}
+
+.banner-content h1{
+    margin-top:15px;
+    font-size:70px;
+    font-weight:800;
+    line-height:1.1;
+}
+
+.banner-content p{
+    margin-top:20px;
+    font-size:20px;
+    color:#ddd;
+}
+
+.section{
+    padding:90px 10%;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+}
+
+.section-title{
+    text-align:center;
+    font-size:42px;
+    margin-bottom:50px;
+}
+
+.section-title span{
+    color:#c9a227;
+}
+
+.about-text{
+    font-size:18px;
+    color:#555;
+    line-height:2;
+    text-align:justify;
+}
+
+.about-text p{
+    margin-bottom:25px;
+}
+
+.divider{
+    width:80px;
+    height:4px;
+    background:#c9a227;
+    margin:20px auto 50px;
+}
+
+footer{
+    background:#fffafa;
+    color:#c9a227;
+    padding:60px 20px;
+    text-align:center;
+}
+
+footer h3{
+    color:#c9a227;
+    margin-bottom:15px;
+    font-size:28px;
+}
+
+footer p{
+    color:#c9a32794;
+    margin:8px 0;
+}
+
+footer a{
+    color:#c9a32794;
+    margin:8px 0;
+    text-decoration: none;
+}
+
+@media(max-width:768px){
+
+    nav{
+        display:none;
+    }
+
+    .banner{
+        height:60vh;
+    }
+
+    .banner-content h1{
+        font-size:42px;
+    }
+
+    .banner-content p{
+        font-size:16px;
+    }
+
+    .section-title{
+        font-size:32px;
+    }
+
+    .about-text{
+        font-size:16px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Magarin <span>& Asociados</span></div>
+  <nav>
+    <a href="./index.html">Inicio</a>
+    <a href="#servicios">Servicios</a>
+    <a href="./sobrenosotros.html">Nosotros</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<section class="banner" id="inicio">
+
+    <div class="banner-content">
+
+        <span>Bufete de Abogados</span>
+
+        <h1>
+            CADA CASO,
+            UNA SOLUCIÓN
+        </h1>
+
+        <p>
+            Compromiso, experiencia y confianza para proteger sus derechos.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="section" id="nosotros">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Sobre <span>Nosotros</span>
+        </h2>
+
+        <div class="divider"></div>
+
+        <div class="about-text">
+
+            <p>
+                En Magarin & Asociados entendemos que cada situación legal representa una decisión importante para nuestros clientes. Por esta razón, ofrecemos un servicio basado en la confianza, la responsabilidad y el compromiso profesional, brindando acompañamiento jurídico en cada etapa de los procesos legales que asumimos.
+            </p>
+
+            <p>
+                Nuestra firma trabaja con la visión de proporcionar soluciones legales claras, eficientes y adaptadas a las necesidades particulares de cada persona, familia o empresa. Creemos que la comunicación transparente y la atención personalizada son pilares fundamentales para construir relaciones sólidas y duraderas con quienes depositan su confianza en nosotros.
+            </p>
+
+            <p>
+                Ofrecemos asistencia en diversas áreas del derecho, incluyendo asuntos migratorios, civiles, inmobiliarios, laborales y consultoría jurídica general. Nuestro objetivo es garantizar que cada cliente reciba orientación profesional y representación legal con los más altos estándares de ética y calidad.
+            </p>
+
+            <p>
+                Desde Jarabacoa, trabajamos cada día con la firme convicción de que la excelencia jurídica y el servicio humano deben ir de la mano. Nuestro compromiso es defender sus intereses y acompañarle en la búsqueda de soluciones efectivas, siempre dentro del marco de la ley y el respeto por sus derechos.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+<hr>
+<footer>
+
+    <h3>Magarin & Asociados</h3>
+
+    <p>Bufete de Abogados · Jarabacoa, República Dominicana</p>
+
+    <p>© 2026 Todos los derechos reservados.</p>
+    <a href="https://romarcompany.com.do/">by ROMAR COMPANY</a>
+
+</footer>
+
+</body>
+</html>
+
