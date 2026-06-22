@@ -1,493 +1,237 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Magarin & Asociados | Bufete de Abogados</title>
-
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-      font-family:'Inter', sans-serif;
-    }
-
-    body{
-      background:#ffffff;
-      color:#111;
-      overflow-x:hidden;
-    }
-
-    /* NAV */
-    header{
-      position:fixed;
-      top:0;
-      width:100%;
-      background:#ffffff;
-      border-bottom:1px solid #eee;
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      padding:18px 8%;
-      z-index:1000;
-    }
-
-    .logo{
-      font-weight:700;
-      letter-spacing:1px;
-      color:#111;
-    }
-
-    .logo span{
-      color:#c9a227; /* dorado elegante */
-    }
-
-    nav a{
-      margin-left:20px;
-      text-decoration:none;
-      color:#111;
-      font-size:14px;
-      transition:.3s;
-    }
-
-    nav a:hover{
-      color:#c9a227;
-    }
-
-    .hero{
-    position: relative;
-    height: 100vh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    color:white;
-
-    background:
-    linear-gradient(
-        rgba(0,0,0,.65),
-        rgba(0,0,0,.55)
-    ),
-    url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=1920');
-
-    background-size:cover;
-    background-position:center;
-    background-attachment:fixed;
-
-    overflow:hidden;
-}
-
-.hero::before{
-    content:"";
-    position:absolute;
-    inset:0;
-    background:
-    radial-gradient(circle at center,
-    rgba(201,162,39,.15),
-    transparent 60%);
-}
-
-.hero-content{
-    position:relative;
-    z-index:2;
-    max-width:900px;
-}
-
-.hero-subtitle{
-    letter-spacing:5px;
-    text-transform:uppercase;
-    color:#c9a227;
-    margin-bottom:15px;
-    font-size:14px;
-}
-
-.hero h1{
-    font-size:72px;
-    font-weight:700;
-    line-height:1.1;
-    margin-bottom:20px;
-    color:#fff;
-}
-
-.hero p{
-    color:#ddd;
-    font-size:20px;
-    max-width:700px;
-    margin:auto;
-}
-
-.hero-buttons{
-    margin-top:35px;
-    display:flex;
-    justify-content:center;
-    gap:15px;
-    flex-wrap:wrap;
-}
-
-.btn-primary{
-    background:#c9a227;
-    color:#fff;
-    padding:15px 30px;
-    border-radius:50px;
-    text-decoration:none;
-    transition:.4s;
-}
-
-.btn-primary:hover{
-    transform:translateY(-3px);
-}
-
-.btn-secondary{
-    border:1px solid rgba(255,255,255,.4);
-    color:#fff;
-    padding:15px 30px;
-    border-radius:50px;
-    text-decoration:none;
-    backdrop-filter:blur(10px);
-}
-
-.scroll-indicator{
-    position:absolute;
-    bottom:30px;
-    left:50%;
-    transform:translateX(-50%);
-    color:white;
-    animation:float 2s infinite;
-}
-
-@keyframes float{
-    50%{
-        transform:translateX(-50%) translateY(10px);
-    }
-}
-
-@media(max-width:768px){
-
-    .hero{
-        background-attachment:scroll;
-    }
-
-    .hero h1{
-        font-size:42px;
-    }
-
-    .hero p{
-        font-size:16px;
-    }
-}
-
-    .btn{
-      display:inline-block;
-      margin-top:25px;
-      padding:12px 25px;
-      background:#111;
-      color:#fff;
-      border-radius:8px;
-      text-decoration:none;
-      transition:.3s;
-    }
-
-    .btn:hover{
-      background:#c9a227;
-      color:#111;
-    }
-
-    /* SECTIONS */
-    section{
-      padding:80px 8%;
-    }
-
-    .title{
-      text-align:center;
-      font-size:30px;
-      margin-bottom:40px;
-      font-weight:700;
-    }
-
-    .title span{
-      color:#c9a227;
-    }
-
-    /* CARDS */
-    .grid{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-      gap:20px;
-    }
-
-    .card{
-      background:#fff;
-      border:1px solid #eee;
-      padding:25px;
-      border-radius:12px;
-      transition:.3s;
-    }
-
-    .card:hover{
-      transform:translateY(-6px);
-      border-color:#c9a227;
-      box-shadow:0 10px 25px rgba(0,0,0,0.08);
-    }
-
-    .card h3{
-      margin-bottom:10px;
-    }
-
-    .card p{
-      color:#666;
-      font-size:14px;
-      line-height:1.6;
-    }
-
-    /* ABOUT */
-    .about{
-      display:flex;
-      flex-wrap:wrap;
-      gap:40px;
-      align-items:center;
-    }
-
-    .about img{
-      width:100%;
-      max-width:450px;
-      border-radius:12px;
-    }
-
-    .about-text{
-      flex:1;
-    }
-
-    .about-text p{
-      color:#555;
-      line-height:1.7;
-    }
-
-    /* CONTACT */
-    form{
-      max-width:600px;
-      margin:auto;
-      display:grid;
-      gap:15px;
-    }
-
-    input, textarea{
-      padding:12px;
-      border:1px solid #ddd;
-      border-radius:8px;
-      outline:none;
-      transition:.3s;
-    }
-
-    input:focus, textarea:focus{
-      border-color:#c9a227;
-    }
-
-    button{
-      padding:12px;
-      border:none;
-      background:#111;
-      color:#fff;
-      border-radius:8px;
-      cursor:pointer;
-      transition:.3s;
-    }
-
-    button:hover{
-      background:#c9a227;
-      color:#111;
-    }
-
-    footer{
-    background:#fffafa;
-    color:#c9a227;
-    padding:60px 20px;
-    text-align:center;
-}
-
-footer h3{
-    color:#c9a227;
-    margin-bottom:15px;
-    font-size:28px;
-}
-
-footer p{
-    color:#c9a32794;
-    margin:8px 0;
-}
-
-footer a{
-    color:#c9a32794;
-    margin:8px 0;
-    text-decoration: none;
-}
-
-    /* ANIM */
-    @keyframes fade{
-      from{opacity:0; transform:translateY(20px);}
-      to{opacity:1; transform:translateY(0);}
-    }
-
-    /* MOBILE */
-    @media(max-width:768px){
-      .hero h1{font-size:32px;}
-      nav{display:none;}
-    }
-
-  </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Magarin & Asociados | Bufete de Abogados</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/style.css">
 </head>
 
 <body>
 
-<header>
-  <div class="logo">Magarin <span>& Asociados</span></div>
-  <nav>
-    <a href="#inicio">Inicio</a>
-    <a href="#servicios">Servicios</a>
-    <a href="./sobrenosotros.html">Nosotros</a>
-    <a href="#contacto">Contacto</a>
-  </nav>
+    <header>
+    <div class="logo">Magarin <span>& Asociados</span></div>
+
+    <button class="menu-toggle" onclick="toggleMenu()">
+        ☰
+    </button>
+
+    <nav id="nav">
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="./sobrenosotros.html">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
 </header>
 
-<!-- HERO -->
-<section class="hero" id="inicio">
+    <!-- HERO -->
+    <section class="hero" id="inicio">
 
-    <div class="hero-content">
+        <div class="hero-content">
 
-        <div class="hero-subtitle">
-            MAGARIN & ASOCIADOS
+            <div class="hero-subtitle">
+                MAGARIN & ASOCIADOS
+            </div>
+
+            <h1>
+                CADA CASO<br>
+                UNA SOLUCIÓN
+            </h1>
+
+            <p>
+                Más de una década brindando asesoría jurídica,
+                representación legal y soluciones efectivas para
+                personas, familias y empresas.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#contacto" class="btn-primary">
+                    Agendar Consulta
+                </a>
+
+                <a href="#servicios" class="btn-secondary">
+                    Nuestros Servicios
+                </a>
+
+            </div>
+
         </div>
 
-        <h1>
-            CADA CASO<br>
-            UNA SOLUCIÓN
-        </h1>
-
-        <p>
-            Más de una década brindando asesoría jurídica,
-            representación legal y soluciones efectivas para
-            personas, familias y empresas.
-        </p>
-
-        <div class="hero-buttons">
-
-            <a href="#contacto" class="btn-primary">
-                Agendar Consulta
-            </a>
-
-            <a href="#servicios" class="btn-secondary">
-                Nuestros Servicios
-            </a>
-
+        <div class="scroll-indicator">
+            ↓
         </div>
 
-    </div>
-
-    <div class="scroll-indicator">
-        ↓
-    </div>
-
-</section>
-
-<!-- SERVICIOS -->
-<section id="servicios">
-  <h2 class="title">SERVICIOS <span>JURIDICOS</span></h2>
-
-  <div class="grid">
-    <div class="card">
-      <h3>Derecho Migratorio</h3>
-    </div>
-
-    <div class="card">
-      <h3>Derecho Civil</h3>
-    </div>
-
-    <div class="card">
-      <h3>Derecho Penal</h3>
-    </div>
-
-    <div class="card">
-      <h3>Derecho Laboral</h3>
-    </div>
-  </div>
-  <br>
-  <div class="grid">
-    <div class="card">
-      <h3>Derecho Inmobiliario</h3>
-    </div>
-
-    <div class="card">
-      <h3>Cobro Compulsivo</h3>
-    </div>
-
-    <div class="card">
-      <h3>Alquiler de casas</h3>
-    </div>
-
-    <div class="card">
-      <h3>Transporte a Sto Dom.</h3>
-    </div>
-  </div>
-  <br>
-  <div class="grid">
-    <div class="card">
-      <h3>Legalizacion de documentos</h3>
-    </div>
-
-    <div class="card">
-      <h3>Traspaso de vehiculos</h3>
-    </div>
-
-    <div class="card">
-      <h3>LLenado de Formularios</h3>
-    </div>
-  </div>
-</section>
-
+    </section>
 <!-- NOSOTROS -->
 <section id="nosotros">
-  <h2 class="title">Sobre <span>Nosotros</span></h2>
+    <h2 class="title">Sobre <span>Nosotros</span></h2>
+<br>
+    <div class="about">
 
-  <div class="about">
-    <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216" alt="bufete">
+        <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216" alt="Bufete Magarin & Asociados">
 
-    <div class="about-text">
-      <p>
-        Magarin & Asociados es un bufete jurídico con sede en Jarabacoa,
-        enfocado en brindar soluciones legales claras, éticas y eficientes.
-      </p>
-      <br>
-      <p>
-        Nuestro compromiso es la confianza del cliente y la excelencia en cada proceso legal.
-      </p>
+        <div class="about-text">
+
+            <span class="about-subtitle">
+                COMPROMISO · EXPERIENCIA · CONFIANZA
+            </span>
+
+            <h3>
+                Soluciones jurídicas con profesionalismo y excelencia
+            </h3>
+
+            <p>
+                En Magarin & Asociados trabajamos con la firme convicción de que cada cliente merece una representación legal responsable, transparente y orientada a resultados. Nuestro equipo ofrece asesoría jurídica integral, acompañando a personas, familias y empresas en la protección de sus derechos e intereses.
+            </p>
+
+            <p>
+                Con sede en Jarabacoa, nos distinguimos por brindar un servicio cercano y personalizado, analizando cada caso con rigor profesional y desarrollando estrategias legales adaptadas a las necesidades particulares de quienes depositan su confianza en nuestra firma.
+            </p>
+
+            <a href="nosotros.html" class="btn-about">
+                Leer más
+            </a>
+
+        </div>
+
     </div>
-  </div>
 </section>
 
-<!-- CONTACTO -->
-<section id="contacto">
-  <h2 class="title">Contacto</h2>
+    <!-- SERVICIOS -->
+    <section id="servicios">
+        <h2 class="title">SERVICIOS <span>JURIDICOS</span></h2>
 
-  <form>
-    <input type="text" placeholder="Nombre completo" required>
-    <input type="email" placeholder="Correo electrónico" required>
-    <textarea rows="5" placeholder="Tu mensaje..." required></textarea>
-    <button>Enviar Mensaje</button>
-  </form>
+        <div class="grid">
+            <div class="card">
+                <h3>Derecho Migratorio</h3>
+            </div>
+
+            <div class="card">
+                <h3>Derecho Civil</h3>
+            </div>
+
+            <div class="card">
+                <h3>Derecho Penal</h3>
+            </div>
+
+            <div class="card">
+                <h3>Derecho Laboral</h3>
+            </div>
+        </div>
+        <br>
+        <div class="grid">
+            <div class="card">
+                <h3>Derecho Inmobiliario</h3>
+            </div>
+
+            <div class="card">
+                <h3>Cobro Compulsivo</h3>
+            </div>
+
+            <div class="card">
+                <h3>Alquiler de casas</h3>
+            </div>
+
+            <div class="card">
+                <h3>Transporte a Sto Dom.</h3>
+            </div>
+        </div>
+        <br>
+        <div class="grid">
+            <div class="card">
+                <h3>Legalizacion de documentos</h3>
+            </div>
+
+            <div class="card">
+                <h3>Traspaso de vehiculos</h3>
+            </div>
+
+            <div class="card">
+                <h3>LLenado de Formularios</h3>
+            </div>
+        </div>
+    </section>
+<section class="team-section">
+
+    <div class="team-header">
+        <span>NUESTRO EQUIPO</span>
+        <h2>Profesionales Comprometidos con la Excelencia Jurídica</h2>
+        <p>
+            Nuestro equipo está integrado por profesionales altamente capacitados,
+            comprometidos con brindar asesoría legal responsable, ética y orientada
+            a resultados para cada uno de nuestros clientes.
+        </p>
+    </div>
+
+    <div class="team-grid">
+
+        <div class="team-card">
+            <img src="./assets/img/a4.png" alt="Abogado">
+            <div class="team-info">
+                <h3>Lic. Juan Carlos Magarin Magarin</h3>
+                <span>Presidente</span>
+            </div>
+        </div>
+
+        <div class="team-card">
+            <img src="./assets/img/a3.jpeg" alt="Abogada">
+            <div class="team-info">
+                <h3>Lic. Julio Cesar Magarin Magarin</h3>
+                <span>Vicepresidente</span>
+            </div>
+        </div>
+
+        <div class="team-card">
+            <img src="./assets/img/a1.jpeg" alt="Abogado">
+            <div class="team-info">
+                <h3>Lic. Wilfredo de Jesús Castillo</h3>
+                <span>Socio fundador</span>
+            </div>
+        </div>
+        <div class="team-card">
+            <img src="./assets/img/a2.jpeg" alt="Abogado">
+            <div class="team-info">
+                <h3>Lic. Joel Ventura Cruzeta</h3>
+                <span>Agrimensor y tasador</span>
+            </div>
+        </div>
+
+    </div>
+
 </section>
-<hr>
-<footer>
 
-    <h3>Magarin & Asociados</h3>
+    <!-- CONTACTO --
+    <section id="contacto">
+        <h2 class="title">Contacto</h2>
 
-    <p>Bufete de Abogados · Jarabacoa, República Dominicana</p>
+        <form>
+            <input type="text" placeholder="Nombre completo" required>
+            <input type="email" placeholder="Correo electrónico" required>
+            <textarea rows="5" placeholder="Tu mensaje..." required></textarea>
+            <button>Enviar Mensaje</button>
+        </form>
+    </section>-->
+    <hr>
+    <footer class="footer">
 
-    <p>© 2026 Todos los derechos reservados.</p>
-    <a href="https://romarcompany.com.do/">by ROMAR COMPANY</a>
-
+    <div class="footer-bottom">
+        <p>© 2026 Magarin & Asociados. Todos los derechos reservados.</p>
+        <p>
+            Desarrollado por
+            <a href="https://romarcompany.com.do/" target="_blank">
+                ROMAR COMPANY
+            </a>
+        </p>
+    </div>
 </footer>
-
+<script>
+function toggleMenu() {
+    document.getElementById("nav").classList.toggle("active");
+}
+</script>
 </body>
+
 </html>
